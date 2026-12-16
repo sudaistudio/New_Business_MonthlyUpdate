@@ -244,13 +244,18 @@ tr.sudrow .rank-pill{background:var(--gold-bright);color:var(--ink);border-color
 .mbtn:hover{color:var(--ink)}
 .mbtn.active{background:var(--ink);border-color:var(--ink);color:var(--gold-bright)}
 .matrix-wrap{max-height:70vh;overflow:auto}
-table.matrix{min-width:1500px}
+table.matrix{min-width:2050px}
 table.matrix th,table.matrix td{padding:5px 7px;font-size:11.5px}
 table.matrix th.era{text-align:center;font-size:10.5px;letter-spacing:.2em;border-bottom:none;padding-bottom:2px}
 table.matrix th.e26{color:var(--ink-mut)}
 table.matrix th.e27{color:var(--gold)}
 table.matrix th.f26h{color:var(--ink-mut)}
 table.matrix td.f26{color:var(--ink-mut)}
+table.matrix th.era.eyoy{color:var(--pos)}
+table.matrix th.yoyh{color:var(--ink-soft);border-left:none}
+table.matrix td.yoyc{font-size:10.5px;font-weight:600;color:var(--ink)}
+table.matrix td.yoyc.m{color:var(--ink-mut)}
+table.matrix th.yoyh:first-of-type,table.matrix td.yoyc:first-of-type{border-left:1px solid var(--line)}
 table.matrix th.era.eytd{color:var(--ink);background:#F8ECC4}
 table.matrix th.ytdh{color:var(--ink);background:#F8ECC4;font-weight:700}
 table.matrix th.ytdh.y26{color:var(--ink-mut)}

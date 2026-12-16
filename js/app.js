@@ -247,24 +247,27 @@
     const sum = a => a.reduce((x, y) => x + y, 0);
     let h = '<table class="matrix"><thead><tr><th class="sticky">Insurer</th><th class="sticky c2">Category</th>' +
       '<th colspan="' + n27 + '" class="era e27">FY 27</th>' +
+      '<th colspan="' + n27 + '" class="era eyoy">YoY % — month on month</th>' +
       '<th colspan="2" class="era eytd">YTD (Apr–Nov)</th>' +
       '<th colspan="12" class="era e26">FY 26 — month on month</th></tr><tr><th class="sticky"></th><th class="sticky c2"></th>' +
       E.mom.fy27Labels.map(l => "<th>" + l + "</th>").join("") +
+      E.mom.fy27Labels.map(l => '<th class="yoyh">' + l + "</th>").join("") +
       '<th class="ytdh">FY 27</th><th class="ytdh y26">FY 26</th>' +
       E.mom.fy26Labels.map(l => '<th class="f26h">' + l + "</th>").join("") + "</tr></thead><tbody>";
-    const cell27 = (v, prev, noTint) => {
-      let st = "";
-      if (!noTint && prev > 0 && v !== prev) {
-        const p = Math.min(Math.abs(v / prev - 1), 0.8);
-        st = ' style="background:rgba(' + (v > prev ? "14,122,77" : "187,58,46") + "," + (0.06 + p * 0.3).toFixed(2) + ')"';
-      }
-      return "<td" + st + ">" + fmt(v) + "</td>";
+    const yoyCell = (v, lyV, sudRow) => {
+      if (!lyV) return '<td class="yoyc m">—</td>';
+      const p = v / lyV - 1, pc = Math.round(p * 100);
+      const txt = (pc >= 0 ? "+" : "−") + Math.abs(pc) + "%";
+      if (sudRow) return '<td class="yoyc" style="color:' + (pc >= 0 ? "#7CE3AE" : "#FFAB9E") + ';font-weight:700">' + txt + "</td>";
+      const a = (0.08 + Math.min(Math.abs(p), 1) * 0.3).toFixed(2);
+      return '<td class="yoyc" style="background:rgba(' + (pc >= 0 ? "14,122,77" : "187,58,46") + "," + a + ')">' + txt + "</td>";
     };
     const body = (name, cat, fy26, fy27, rowCls, nmCls) => {
       const y27 = sum(fy27), y26 = sum(fy26.slice(0, n27));
-      const noTint = rowCls === "sudrow";
+      const sudRow = rowCls === "sudrow";
       return "<tr" + (rowCls ? ' class="' + rowCls + '"' : "") + '><td class="sticky nm">' + name + '</td><td class="sticky c2 ' + nmCls + '">' + (cat || "") + "</td>" +
-        fy27.map((v, i) => cell27(v, i === 0 ? fy26[11] : fy27[i - 1], noTint)).join("") +
+        fy27.map(v => "<td>" + fmt(v) + "</td>").join("") +
+        fy27.map((v, i) => yoyCell(v, fy26[i], sudRow)).join("") +
         '<td class="ytd">' + fmt(y27) + '</td><td class="ytd y26t">' + fmt(y26) + "</td>" +
         fy26.map(v => '<td class="f26">' + fmt(v) + "</td>").join("") + "</tr>";
     };
