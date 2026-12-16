@@ -183,7 +183,8 @@
     let h = "<table style='min-width:0'><thead><tr>" + t.cols.map((c, i) => "<th" + (i === 0 ? ' style="text-align:left"' : "") + ">" + c + "</th>").join("") + "</tr></thead><tbody>";
     t.rows.forEach(r => {
       const sud = r[4] === true;
-      h += "<tr" + (sud ? ' class="sudrow"' : "") + ">" + r.slice(0, 4).map((c, i) => {
+      const tot = /Total$|^Private players$|^Industry$/.test(r[0]);
+      h += "<tr" + (sud ? ' class="sudrow"' : tot ? ' class="sumrow"' : "") + ">" + r.slice(0, 4).map((c, i) => {
         let cell = c;
         if (i === 2) cell = '<span class="' + (String(c).startsWith("−") || String(c).startsWith("-") ? "r" : "g") + '">' + c + "</span>";
         return "<td" + (i === 0 ? ' style="text-align:left;font-family:var(--sans);font-weight:500;color:' + (sud ? "var(--gold)" : "var(--ink)") + '"' : "") + ">" + cell + "</td>";

@@ -201,21 +201,8 @@ const DATA = {
       { k: "+7%", d: "Industry NBP, Nov YoY", sub: "Private +13% · LIC +2%" },
     ],
     nbpTable: {
-      title: "YTD New Business Premium — top insurers (₹ Cr, 8M FY27 vs 8M FY26)",
-      rows: [
-        ["LIC", "1,85,800", "+19%", "57.7%"],
-        ["SBI Life", "27,447", "+10%", "8.5%"],
-        ["HDFC Life", "26,026", "+19%", "8.1%"],
-        ["ICICI Prudential", "16,165", "+23%", "5.0%"],
-        ["Bajaj Life", "11,852", "+39%", "3.7%"],
-        ["Aditya Birla Sun Life", "9,805", "+52%", "3.0%"],
-        ["Axis Max Life", "9,287", "+15%", "2.9%"],
-        ["Tata AIA", "8,447", "+29%", "2.6%"],
-        ["Kotak Life", "6,722", "+40%", "2.1%"],
-        ["PNB MetLife", "3,749", "+21%", "1.2%"],
-        ["SUD Life", "3,139", "+0.4%", "1.0%", true],
-        ["Canara HSBC Life", "2,507", "−7%", "0.8%"],
-      ],
+      title: "YTD New Business Premium — all insurers (₹ Cr, 8M FY27 vs 8M FY26)",
+      rows: [["LIC of India", "1,85,800", "+19%", "57.7%"], ["SBI Life", "27,447", "+10%", "8.5%"], ["HDFC Life", "26,026", "+19%", "8.1%"], ["ICICI Prudential", "16,165", "+23%", "5.0%"], ["Bajaj Life", "11,852", "+39%", "3.7%"], ["Aditya Birla Sun Life", "9,805", "+52%", "3.0%"], ["Axis Max Life", "9,287", "+15%", "2.9%"], ["Tata AIA", "8,447", "+29%", "2.6%"], ["Kotak Life", "6,722", "+40%", "2.1%"], ["PNB MetLife", "3,749", "+21%", "1.2%"], ["SUD Life", "3,139", "+0.4%", "1.0%", true], ["Canara HSBC Life", "2,507", "−7%", "0.8%"], ["IndiaFirst Life", "2,123", "+5%", "0.7%"], ["Shriram Life", "1,520", "+17%", "0.5%"], ["Generali Central Life", "1,414", "+118%", "0.4%"], ["GoDigit Life", "1,137", "+27%", "0.4%"], ["Pramerica Life", "1,082", "+23%", "0.3%"], ["Ageas Federal Life", "999", "+12%", "0.3%"], ["IndusInd Nippon Life", "837", "+4%", "0.3%"], ["Bharti AXA Life", "555", "+2%", "0.2%"], ["Bandhan Life", "326", "+42%", "0.1%"], ["Edelweiss Life", "311", "+5%", "0.10%"], ["Aviva Life", "293", "+36%", "0.09%"], ["CreditAccess Life", "257", "−41%", "0.08%"], ["Acko Life", "147", "+55%", "0.05%"], ["Private Total", "1,36,146", "+21%", "42.3%"], ["Industry Total", "3,21,946", "+20%", "100%"]],
       cols: ["Insurer", "NBP (₹ Cr)", "YoY", "Mkt share"],
     },
     apeTable: {
@@ -1902,78 +1889,67 @@ DATA.ext = {
      "LIC of India",
      "94,36,121",
      "-5",
-     "61.1%",
-     false
+     "61.1%"
     ],
     [
      "SBI Life",
      "13,12,580",
      "-1",
-     "8.5%",
-     false
+     "8.5%"
     ],
     [
      "HDFC Life",
      "8,10,053",
      "6",
-     "5.2%",
-     false
+     "5.2%"
     ],
     [
      "Tata AIA Life",
      "7,29,402",
      "7",
-     "4.7%",
-     false
+     "4.7%"
     ],
     [
      "Axis Max Life",
      "5,68,767",
      "4",
-     "3.7%",
-     false
+     "3.7%"
     ],
     [
      "Bajaj Life",
      "4,55,205",
      "6",
-     "2.9%",
-     false
+     "2.9%"
     ],
     [
      "ICICI Prudential",
      "4,30,060",
      "5",
-     "2.8%",
-     false
+     "2.8%"
     ],
     [
      "Shriram Life",
      "4,01,244",
      "43",
-     "2.6%",
-     false
+     "2.6%"
     ],
     [
      "Aditya Birla Sun Life",
      "2,54,033",
      "20",
-     "1.6%",
-     false
+     "1.6%"
     ],
     [
      "PNB MetLife",
      "1,65,873",
      "3",
-     "1.1%",
-     false
+     "1.1%"
     ],
     [
      "Kotak Life",
      "1,58,194",
      "-20",
-     "1.0%",
-     false
+     "1.0%"
     ],
     [
      "SUD Life",
@@ -1986,36 +1962,73 @@ DATA.ext = {
      "IndiaFirst Life",
      "1,36,930",
      "22",
-     "0.9%",
-     false
+     "0.9%"
     ],
     [
      "Canara HSBC Life",
      "1,25,724",
      "-10",
-     "0.8%",
-     false
+     "0.8%"
     ],
     [
      "IndusInd Nippon Life",
      "61,880",
      "-28",
-     "0.4%",
-     false
+     "0.4%"
     ],
     [
      "Generali Central Life",
      "59,343",
      "42",
-     "0.4%",
-     false
+     "0.4%"
     ],
     [
      "Pramerica Life",
      "44,276",
      "26",
-     "0.3%",
-     false
+     "0.3%"
+    ],
+    [
+     "Bharti AXA Life",
+     "39,230",
+     "10",
+     "0.3%"
+    ],
+    [
+     "Ageas Federal Life",
+     "37,245",
+     "-12",
+     "0.2%"
+    ],
+    [
+     "Edelweiss Life",
+     "31,096",
+     "-9",
+     "0.2%"
+    ],
+    [
+     "Bandhan Life",
+     "26,198",
+     "3",
+     "0.2%"
+    ],
+    [
+     "Aviva Life",
+     "15,789",
+     "44",
+     "0.1%"
+    ],
+    [
+     "GoDigit Life",
+     "11,099",
+     "-44",
+     "0.07%"
+    ],
+    [
+     "Acko Life",
+     "1,723",
+     "45",
+     "0.01%"
     ]
    ],
    "totals": [
@@ -2184,10 +2197,31 @@ DATA.ext = {
      false
     ],
     [
+     "Edelweiss Life",
+     "0.99",
+     "0.86",
+     15,
+     false
+    ],
+    [
+     "Bharti AXA Life",
+     "0.97",
+     "1.27",
+     -24,
+     false
+    ],
+    [
      "Tata AIA Life",
      "0.95",
      "0.86",
      11,
+     false
+    ],
+    [
+     "Aviva Life",
+     "0.80",
+     "0.86",
+     -6,
      false
     ],
     [
@@ -2198,10 +2232,31 @@ DATA.ext = {
      false
     ],
     [
+     "Pramerica Life",
+     "0.54",
+     "0.57",
+     -6,
+     false
+    ],
+    [
+     "GoDigit Life",
+     "0.31",
+     "0.45",
+     -32,
+     false
+    ],
+    [
      "Shriram Life",
      "0.25",
      "0.31",
      -21,
+     false
+    ],
+    [
+     "Acko Life",
+     "0.17",
+     "0.17",
+     4,
      false
     ]
    ],
