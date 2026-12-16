@@ -245,11 +245,11 @@
     const d = E.mom[metric];
     const n27 = E.mom.fy27Labels.length;
     const sum = a => a.reduce((x, y) => x + y, 0);
-    let h = '<table class="matrix"><thead><tr><th class="sticky">Insurer</th><th class="sticky c2">Category</th>' +
+    let h = '<table class="matrix"><thead><tr><th class="sticky">Insurer</th>' +
       '<th colspan="' + n27 + '" class="era e27">FY 27</th>' +
       '<th colspan="' + n27 + '" class="era eyoy">YoY % — month on month</th>' +
       '<th colspan="2" class="era eytd">YTD (Apr–Nov)</th>' +
-      '<th colspan="12" class="era e26">FY 26 — month on month</th></tr><tr><th class="sticky"></th><th class="sticky c2"></th>' +
+      '<th colspan="12" class="era e26">FY 26 — month on month</th></tr><tr><th class="sticky"></th>' +
       E.mom.fy27Labels.map(l => "<th>" + l + "</th>").join("") +
       E.mom.fy27Labels.map(l => '<th class="yoyh">' + l + "</th>").join("") +
       '<th class="ytdh">FY 27</th><th class="ytdh y26">FY 26</th>' +
@@ -262,10 +262,10 @@
       const a = (0.08 + Math.min(Math.abs(p), 1) * 0.3).toFixed(2);
       return '<td class="yoyc" style="background:rgba(' + (pc >= 0 ? "14,122,77" : "187,58,46") + "," + a + ')">' + txt + "</td>";
     };
-    const body = (name, cat, fy26, fy27, rowCls, nmCls) => {
+    const body = (name, cat, fy26, fy27, rowCls) => {
       const y27 = sum(fy27), y26 = sum(fy26.slice(0, n27));
       const sudRow = rowCls === "sudrow";
-      return "<tr" + (rowCls ? ' class="' + rowCls + '"' : "") + '><td class="sticky nm">' + name + '</td><td class="sticky c2 ' + nmCls + '">' + (cat || "") + "</td>" +
+      return "<tr" + (rowCls ? ' class="' + rowCls + '"' : "") + '><td class="sticky nm">' + name + "</td>" +
         fy27.map(v => "<td>" + fmt(v) + "</td>").join("") +
         fy27.map((v, i) => yoyCell(v, fy26[i], sudRow)).join("") +
         '<td class="ytd">' + fmt(y27) + '</td><td class="ytd y26t">' + fmt(y26) + "</td>" +
