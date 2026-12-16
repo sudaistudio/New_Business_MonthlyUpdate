@@ -243,28 +243,33 @@
   }
   function momMatrix(metric) {
     const d = E.mom[metric];
+    const n27 = E.mom.fy27Labels.length;
+    const sum = a => a.reduce((x, y) => x + y, 0);
     let h = '<table class="matrix"><thead><tr><th class="sticky">Insurer</th><th class="sticky c2">Category</th>' +
-      '<th colspan="12" class="era e26">FY 26</th><th colspan="8" class="era e27">FY 27</th></tr><tr><th class="sticky"></th><th class="sticky c2"></th>' +
-      E.mom.fy26Labels.map(l => '<th class="f26h">' + l + "</th>").join("") +
-      E.mom.fy27Labels.map(l => "<th>" + l + "</th>").join("") + "</tr></thead><tbody>";
-    const cell27 = (v, prev) => {
+      '<th colspan="' + n27 + '" class="era e27">FY 27</th>' +
+      '<th colspan="2" class="era eytd">YTD (Apr–Nov)</th>' +
+      '<th colspan="12" class="era e26">FY 26 — month on month</th></tr><tr><th class="sticky"></th><th class="sticky c2"></th>' +
+      E.mom.fy27Labels.map(l => "<th>" + l + "</th>").join("") +
+      '<th class="ytdh">FY 27</th><th class="ytdh y26">FY 26</th>' +
+      E.mom.fy26Labels.map(l => '<th class="f26h">' + l + "</th>").join("") + "</tr></thead><tbody>";
+    const cell27 = (v, prev, noTint) => {
       let st = "";
-      if (prev > 0 && v !== prev) {
+      if (!noTint && prev > 0 && v !== prev) {
         const p = Math.min(Math.abs(v / prev - 1), 0.8);
         st = ' style="background:rgba(' + (v > prev ? "14,122,77" : "187,58,46") + "," + (0.06 + p * 0.3).toFixed(2) + ')"';
       }
       return "<td" + st + ">" + fmt(v) + "</td>";
     };
-    d.rows.forEach(r => {
-      h += "<tr" + (r.sud ? ' class="sudrow"' : "") + '><td class="sticky nm">' + r.name + '</td><td class="sticky c2 cat">' + r.cat + "</td>" +
-        r.fy26.map(v => '<td class="f26">' + fmt(v) + "</td>").join("") +
-        r.fy27.map((v, i) => cell27(v, i === 0 ? r.fy26[11] : r.fy27[i - 1])).join("") + "</tr>";
-    });
-    d.totals.forEach(t => {
-      h += '<tr class="sumrow"><td class="sticky nm">' + t.name + '</td><td class="sticky c2"></td>' +
-        t.fy26.map(v => '<td class="f26">' + fmt(v) + "</td>").join("") +
-        t.fy27.map(v => "<td>" + fmt(v) + "</td>").join("") + "</tr>";
-    });
+    const body = (name, cat, fy26, fy27, rowCls, nmCls) => {
+      const y27 = sum(fy27), y26 = sum(fy26.slice(0, n27));
+      const noTint = rowCls === "sudrow";
+      return "<tr" + (rowCls ? ' class="' + rowCls + '"' : "") + '><td class="sticky nm">' + name + '</td><td class="sticky c2 ' + nmCls + '">' + (cat || "") + "</td>" +
+        fy27.map((v, i) => cell27(v, i === 0 ? fy26[11] : fy27[i - 1], noTint)).join("") +
+        '<td class="ytd">' + fmt(y27) + '</td><td class="ytd y26t">' + fmt(y26) + "</td>" +
+        fy26.map(v => '<td class="f26">' + fmt(v) + "</td>").join("") + "</tr>";
+    };
+    d.rows.forEach(r => { h += body(r.name, r.cat, r.fy26, r.fy27, r.sud ? "sudrow" : "", "cat"); });
+    d.totals.forEach(t => { h += body(t.name, "", t.fy26, t.fy27, "sumrow", ""); });
     $("#momMatrix").innerHTML = h + "</tbody></table>";
   }
   function setMetric(metric) {
