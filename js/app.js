@@ -89,11 +89,11 @@
 
   /* ---------- monthly grouped bar chart ---------- */
   (function monthly() {
-    const m = DATA.monthly, W = 640, H = 270, padL = 40, padB = 26, padT = 14;
+    const m = DATA.monthly, W = 640, H = 288, padL = 40, padB = 26, padT = 34;
     const max = 300, iw = (W - padL - 10) / 12;
     const y = v => padT + (H - padT - padB) * (1 - v / max);
     const hgt = v => (H - padT - padB) * (v / max);
-    let s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Monthly retail EPI, FY27 vs FY26">';
+    let s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Monthly retail EPI, FY27 vs FY26, with YoY growth">';
     [0, 100, 200, 300].forEach(g => {
       s += '<line class="' + (g ? "grid-line" : "axis-line") + '" x1="' + padL + '" y1="' + y(g) + '" x2="' + (W - 6) + '" y2="' + y(g) + '"/>' +
            '<text class="tick-lab" x="' + (padL - 6) + '" y="' + (y(g) + 3) + '" text-anchor="end">' + g + "</text>";
@@ -101,11 +101,19 @@
     m.labels.forEach((lb, i) => {
       const x0 = padL + i * iw;
       s += '<text class="tick-lab" x="' + (x0 + iw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + lb + "</text>";
-      const bw = iw * 0.3;
-      if (m.fy26[i] != null)
-        s += '<rect class="chart-bar bar-fy26" style="transition-delay:' + i * 45 + 'ms" x="' + (x0 + iw * 0.16) + '" y="' + y(m.fy26[i]) + '" width="' + bw + '" height="' + hgt(m.fy26[i]) + '" rx="2"><title>FY26 ' + lb + ": ₹" + m.fy26[i] + " Cr</title></rect>";
-      if (m.fy27[i] != null)
-        s += '<rect class="chart-bar bar-fy27" style="transition-delay:' + (i * 45 + 120) + 'ms" x="' + (x0 + iw * 0.52) + '" y="' + y(m.fy27[i]) + '" width="' + bw + '" height="' + hgt(m.fy27[i]) + '" rx="2"><title>FY27 ' + lb + ": ₹" + m.fy27[i] + " Cr</title></rect>";
+      const bw = iw * 0.3, v26 = m.fy26[i], v27 = m.fy27[i];
+      if (v26 != null) {
+        s += '<rect class="chart-bar bar-fy26" style="transition-delay:' + i * 45 + 'ms" x="' + (x0 + iw * 0.16) + '" y="' + y(v26) + '" width="' + bw + '" height="' + hgt(v26) + '" rx="2"><title>FY26 ' + lb + ": ₹" + v26 + " Cr</title></rect>";
+        if (v27 == null)
+          s += '<text class="gap-val" x="' + (x0 + iw * 0.16 + bw / 2) + '" y="' + (y(v26) - 5) + '" text-anchor="middle" style="fill:var(--ink-mut)">' + v26 + "</text>";
+      }
+      if (v27 != null) {
+        const yoy = v26 ? Math.round((v27 / v26 - 1) * 100) : 0;
+        const cx = x0 + iw * 0.52 + bw / 2;
+        s += '<rect class="chart-bar bar-fy27" style="transition-delay:' + (i * 45 + 120) + 'ms" x="' + (x0 + iw * 0.52) + '" y="' + y(v27) + '" width="' + bw + '" height="' + hgt(v27) + '" rx="2"><title>FY27 ' + lb + ": ₹" + v27 + " Cr · " + (yoy >= 0 ? "+" : "") + yoy + "% YoY</title></rect>" +
+             '<text class="gap-val" x="' + cx + '" y="' + (y(v27) - 16) + '" text-anchor="middle" style="font-weight:700;fill:var(--ink)">' + v27 + "</text>" +
+             '<text class="gap-val" x="' + cx + '" y="' + (y(v27) - 5) + '" text-anchor="middle" style="fill:' + (yoy >= 0 ? "var(--pos)" : "var(--neg)") + '">' + (yoy >= 0 ? "+" : "−") + Math.abs(yoy) + "%</text>";
+      }
     });
     $("#monthlyChart").innerHTML = s + "</svg>";
   })();
