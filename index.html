@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUD Life · New Business Monthly Update · November 2026</title>
+<meta name="description" content="Monthly competitive intelligence on India's life insurance new business — SUD Life vs the private industry. League tables, peer watch and industry reference, all figures in ₹ Crore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="assets/sud_logo.png" type="image/png">
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="brand-chip"><img src="assets/sud_logo.png" alt="SUD Life"></span>
+      <div class="brand-text">
+        <div class="brand-eyebrow">Competitive Intelligence · Private Life Insurers · ₹ Crore</div>
+        <h1>New Business <span class="hl">Monthly Update</span></h1>
+      </div>
+    </div>
+    <div class="period-badge">
+      <span class="dot"></span>
+      <div>
+        <div class="period-month" id="periodMonth">November 2026</div>
+        <div class="period-sub" id="periodSub">FY 2026-27 · updated 16 Dec 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ticker -->
+  <div class="ticker" aria-label="Key metrics ticker">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- sheet tabs -->
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Report sheets">
+    <a href="#overview" class="tab" data-view="overview" role="tab">Overview</a>
+    <a href="#ftm" class="tab" data-view="ftm" role="tab">FTM Nov '26</a>
+    <a href="#ytd" class="tab" data-view="ytd" role="tab">YTD Nov '26</a>
+    <a href="#peers" class="tab" data-view="peers" role="tab">Peer Watch</a>
+    <a href="#industry-report" class="tab" data-view="industry-report" role="tab">Industry Report</a>
+    <span class="tab-ink" id="tabInk" aria-hidden="true"></span>
+  </nav>
+</header>
+
+<!-- ============ SHEETS ============ -->
+<main id="main">
+
+  <!-- OVERVIEW -->
+  <section class="view" id="view-overview" data-view="overview">
+    <div class="kpi-band" id="kpiBand"></div>
+
+    <div class="duo">
+      <div class="panel reveal">
+        <div class="panel-head">
+          <h2>Monthly Retail EPI — FY 27 vs FY 26 <span class="unit">₹ Cr</span></h2>
+          <div class="legend">
+            <span class="lg"><i class="sw sw-fy27"></i>FY 27</span>
+            <span class="lg"><i class="sw sw-fy26"></i>FY 26</span>
+          </div>
+        </div>
+        <div class="chart" id="monthlyChart"></div>
+        <p class="panel-foot">September peaks and October troughs repeat across both years — the phasing is seasonal, not slippage. November '26 printed ₹243 Cr against FY 26's best month (₹282 Cr).</p>
+      </div>
+      <div class="story-stack" id="storyStack"></div>
+    </div>
+  </section>
+
+  <!-- FTM -->
+  <section class="view" id="view-ftm" data-view="ftm">
+    <div class="sheet-head reveal">
+      <h2>For the Month · November 2026</h2>
+      <p>₹243 Cr on the year's toughest base takes SUD to <b class="pos">#8 on monthly retail — its best rank yet</b> — in a market that shrank 7%.</p>
+    </div>
+    <div class="panel reveal">
+      <div class="panel-head"><h2>Retail YoY growth — SUD vs market &amp; banca peers</h2></div>
+      <div class="spine" id="ftmSpine"></div>
+    </div>
+    <div class="table-wrap">
+      <div class="panel table-panel reveal">
+        <div class="panel-head"><h2>Private insurer league table <span class="unit">ranked by Retail EPI · ₹ Cr</span></h2></div>
+        <div class="scroll-x" id="ftmTable"></div>
+      </div>
+      <div class="note-rail" id="ftmNotes"></div>
+    </div>
+  </section>
+
+  <!-- YTD -->
+  <section class="view" id="view-ytd" data-view="ytd">
+    <div class="sheet-head reveal">
+      <h2>Year to Date · Apr–Nov FY 27</h2>
+      <p>Eight months in: retail compounds at <b class="pos">+24% — 3× the market</b> — and the gap to #9 collapses to ₹118 Cr as Canara turns negative.</p>
+    </div>
+    <div class="panel reveal">
+      <div class="panel-head"><h2>Retail YoY growth YTD — SUD vs market &amp; banca peers</h2></div>
+      <div class="spine" id="ytdSpine"></div>
+    </div>
+    <div class="table-wrap">
+      <div class="panel table-panel reveal">
+        <div class="panel-head"><h2>Private insurer league table <span class="unit">ranked by Retail EPI · ₹ Cr</span></h2></div>
+        <div class="scroll-x" id="ytdTable"></div>
+      </div>
+      <div class="note-rail" id="ytdNotes"></div>
+    </div>
+  </section>
+
+  <!-- PEER WATCH -->
+  <section class="view" id="view-peers" data-view="peers">
+    <div class="sheet-head reveal">
+      <h2>Peer Watch · the race for retail #9</h2>
+      <p>Canara HSBC above, PNB MetLife below — <b class="pos">both now shrinking YTD</b>. SUD is the only one of the three growing.</p>
+    </div>
+    <div class="duo">
+      <div class="panel reveal">
+        <div class="panel-head"><h2>Cumulative Retail EPI, FY 27 <span class="unit">₹ Cr</span></h2><div class="legend" id="peerLegend"></div></div>
+        <div class="chart" id="peerChart"></div>
+      </div>
+      <div class="panel reveal">
+        <div class="panel-head"><h2>Gap to #9 Canara HSBC, by month <span class="unit">₹ Cr</span></h2></div>
+        <div class="chart" id="gapChart"></div>
+        <p class="panel-foot">The gap widened all year on Canara's festive strength — then November's −70% print (one-off LY base of ₹617 Cr) snapped it back to ₹118 Cr.</p>
+      </div>
+    </div>
+    <div class="fact-band" id="peerFacts"></div>
+  </section>
+
+  <!-- INDUSTRY REPORT -->
+  <section class="view" id="view-industry-report" data-view="industry-report">
+    <div class="sheet-head reveal">
+      <h2>Industry Report · reference</h2>
+      <p id="industrySource"></p>
+    </div>
+    <h3 class="band-title reveal">8M FY27 — where the industry is</h3>
+    <div class="fact-band" id="industryHeadlines"></div>
+    <h3 class="band-title reveal">November pulse</h3>
+    <div class="fact-band" id="novPulse"></div>
+    <div class="duo">
+      <div class="panel table-panel reveal">
+        <div class="panel-head"><h2 id="nbpTableTitle"></h2></div>
+        <div class="scroll-x" id="nbpTable"></div>
+      </div>
+      <div class="col">
+        <div class="panel table-panel reveal">
+          <div class="panel-head"><h2 id="apeTableTitle"></h2></div>
+          <div class="scroll-x" id="apeTable"></div>
+        </div>
+        <div class="panel reveal">
+          <div class="panel-head"><h2 id="mixTitle"></h2></div>
+          <div class="mix" id="mixBars"></div>
+          <p class="panel-foot" id="mixNote"></p>
+        </div>
+      </div>
+    </div>
+    <div class="panel reveal">
+      <div class="panel-head"><h2>What it means for SUD</h2></div>
+      <ul class="takeaways" id="takeaways"></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div>EPI = Effective Premium Income · NBP = New Business Premium · APE = Annualised Premium Equivalent (10% credit to single premium) · LIC shown for reference; ranks computed on private insurers · All figures ₹ Crore.</div>
+  <div>Sources: industry new business disclosures (Life Insurance Council / IRDAI); Nimeya BusinessTrack Nov 2026 (reference digest) · Built for management review.</div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
