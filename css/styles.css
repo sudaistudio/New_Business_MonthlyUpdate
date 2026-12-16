@@ -167,6 +167,7 @@ h1 .hl{color:var(--gold)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:720px}
 th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mut);font-weight:600;padding:10px 10px 8px;border-bottom:1px solid var(--line);text-align:right;position:sticky;top:0;background:var(--card)}
 th:first-child,th:nth-child(2){text-align:left}
+th,td{white-space:nowrap}
 td{padding:6px 10px;border-bottom:1px solid var(--line-soft);font-size:12.5px;text-align:right;font-family:var(--mono);color:var(--ink)}
 td:first-child{text-align:left;color:var(--ink-mut);width:34px}
 td:nth-child(2){text-align:left;font-family:var(--sans);font-weight:500;color:var(--ink)}
