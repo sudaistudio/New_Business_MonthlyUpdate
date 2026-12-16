@@ -358,6 +358,67 @@
     $("#atsTable").innerHTML = h + "</tbody></table>";
   })();
 
+  /* ---------- Agency sheet ---------- */
+  (function agency() {
+    const A = E.agency;
+    facts("#agFacts", A.facts);
+    // strip: SUD FY27 vs LY ghost
+    const sud = A.rows.find(r => r.sud);
+    const vals = sud.fy27, ly = sud.fy26;
+    const W = 920, H = 240, padL = 40, padB = 26, padT = 34;
+    const max = Math.max(...vals, ...ly.slice(0, vals.length)) * 1.3;
+    const iw = (W - padL - 12) / vals.length;
+    const y = v => padT + (H - padT - padB) * (1 - v / max);
+    const hgt = v => (H - padT - padB) * (v / max);
+    let s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img">';
+    s += '<line class="axis-line" x1="' + padL + '" y1="' + y(0) + '" x2="' + (W - 6) + '" y2="' + y(0) + '"/>';
+    s += '<rect x="' + (W - 190) + '" y="8" width="13" height="8" rx="2" fill="var(--sudblue)" opacity=".4"/><text class="tick-lab" x="' + (W - 172) + '" y="15">LY (FY 26)</text>' +
+         '<rect x="' + (W - 96) + '" y="8" width="13" height="8" rx="2" fill="var(--gold-bright)"/><text class="tick-lab" x="' + (W - 78) + '" y="15">FY 27</text>';
+    vals.forEach((v, i) => {
+      const x0 = padL + i * iw, lyV = ly[i];
+      const bwL = iw * 0.26, bwG = iw * 0.34, xL = x0 + iw * 0.12, xG = x0 + iw * 0.46;
+      s += '<rect class="chart-bar" style="transition-delay:' + i * 50 + 'ms" fill="var(--sudblue)" opacity="0.4" x="' + xL + '" y="' + y(lyV) + '" width="' + bwL + '" height="' + hgt(lyV) + '" rx="3"></rect>' +
+           '<text class="gap-val" x="' + (xL + bwL / 2) + '" y="' + (y(lyV) - 5) + '" text-anchor="middle" style="fill:var(--ink-mut)">' + lyV + "</text>" +
+           '<rect class="chart-bar" style="transition-delay:' + (i * 50 + 110) + 'ms" fill="var(--gold-bright)" x="' + xG + '" y="' + y(v) + '" width="' + bwG + '" height="' + hgt(v) + '" rx="3"></rect>' +
+           '<text class="gap-val" x="' + (xG + bwG / 2) + '" y="' + (y(v) - 6) + '" text-anchor="middle" style="font-weight:700;fill:var(--ink)">' + v + "</text>" +
+           '<text class="tick-lab" x="' + (x0 + iw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + A.labels27[i] + "</text>";
+    });
+    $("#agStrip").innerHTML = s + "</svg>";
+    // matrix: FY27 | YoY% heat | YTD pair | FY26 months | FY26 FY | FY25 FY
+    const n27 = A.labels27.length;
+    const sum = a => a.reduce((x, b) => x + b, 0);
+    let h = '<table class="matrix"><thead><tr><th class="sticky">Company</th>' +
+      '<th colspan="' + n27 + '" class="era e27">FY 27</th>' +
+      '<th colspan="' + n27 + '" class="era eyoy">YoY % — month on month</th>' +
+      '<th colspan="2" class="era eytd">YTD (Apr–Nov)</th>' +
+      '<th colspan="12" class="era e26">FY 26 — month on month</th>' +
+      '<th colspan="2" class="era e26">Full year</th></tr><tr><th class="sticky"></th>' +
+      A.labels27.map(l => "<th>" + l + "</th>").join("") +
+      A.labels27.map(l => '<th class="yoyh">' + l + "</th>").join("") +
+      '<th class="ytdh">FY 27</th><th class="ytdh y26">FY 26</th>' +
+      A.labels26.map(l => '<th class="f26h">' + l + "</th>").join("") +
+      '<th class="f26h">FY 26</th><th class="f26h">FY 25</th></tr></thead><tbody>';
+    const yoyCell = (v, lyV, sudRow) => {
+      if (!lyV) return '<td class="yoyc m">—</td>';
+      const p = v / lyV - 1;
+      let pc = Math.round(p * 100);
+      const txt = (pc >= 0 ? "+" : "−") + Math.min(Math.abs(pc), 999) + "%";
+      if (sudRow) return '<td class="yoyc" style="color:' + (pc >= 0 ? "#7CE3AE" : "#FFAB9E") + ';font-weight:700">' + txt + "</td>";
+      const a = (0.08 + Math.min(Math.abs(p), 1) * 0.3).toFixed(2);
+      return '<td class="yoyc" style="background:rgba(' + (pc >= 0 ? "14,122,77" : "187,58,46") + "," + a + ')">' + txt + "</td>";
+    };
+    A.rows.forEach(r => {
+      const y27 = sum(r.fy27), y26 = sum(r.fy26.slice(0, n27));
+      h += "<tr" + (r.sud ? ' class="sudrow"' : "") + '><td class="sticky nm">' + r.name + "</td>" +
+        r.fy27.map(v => "<td>" + fmt(v) + "</td>").join("") +
+        r.fy27.map((v, i) => yoyCell(v, r.fy26[i], r.sud)).join("") +
+        '<td class="ytd">' + fmt(y27) + '</td><td class="ytd y26t">' + fmt(y26) + "</td>" +
+        r.fy26.map(v => '<td class="f26">' + fmt(v) + "</td>").join("") +
+        '<td class="f26" style="font-weight:600">' + fmt(sum(r.fy26)) + '</td><td class="f26">' + (r.fy25 ? fmt(r.fy25) : "—") + "</td></tr>";
+    });
+    $("#agMatrix").innerHTML = h + "</tbody></table>";
+  })();
+
   /* ---------- count-up ---------- */
   function countUp(el) {
     const target = +el.dataset.v, dur = 1100, t0 = performance.now();
@@ -399,7 +460,7 @@
   }
 
   /* ---------- hash router ---------- */
-  const views = ["overview", "ftm", "ytd", "mom", "peers", "nop", "ats", "industry-report"];
+  const views = ["overview", "ftm", "ytd", "mom", "peers", "nop", "ats", "agency", "industry-report"];
   function show(name) {
     if (!views.includes(name)) name = "overview";
     document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.dataset.view === name));

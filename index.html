@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=16a">
+<link rel="stylesheet" href="css/styles.css?v=16b">
 <link rel="icon" href="assets/sud_logo.png" type="image/png">
 </head>
 <body>
@@ -48,6 +48,7 @@
     <a href="#peers" class="tab" data-view="peers" role="tab">Peer Watch</a>
     <a href="#nop" class="tab" data-view="nop" role="tab">NOP</a>
     <a href="#ats" class="tab" data-view="ats" role="tab">ATS</a>
+    <a href="#agency" class="tab" data-view="agency" role="tab">Agency</a>
     <a href="#industry-report" class="tab" data-view="industry-report" role="tab">Industry Report</a>
     <span class="tab-ink" id="tabInk" aria-hidden="true"></span>
   </nav>
@@ -194,6 +195,24 @@
     </div>
   </section>
 
+  <!-- AGENCY -->
+  <section class="view" id="view-agency" data-view="agency">
+    <div class="sheet-head reveal">
+      <h2>Agency · channel EPI</h2>
+      <p>A young channel, honestly framed: <b class="pos">+20% YTD off a tiny base</b>, with the monthly run-rate fading — the build metrics matter more than the rank.</p>
+    </div>
+    <div class="fact-band" id="agFacts"></div>
+    <div class="panel reveal">
+      <div class="panel-head"><h2>SUD agency EPI — FY 27 vs LY, by month <span class="unit">₹ Cr</span></h2></div>
+      <div class="chart" id="agStrip"></div>
+      <p class="panel-foot">April opened at ₹10 Cr (10× LY) but the run-rate faded to ₹5 Cr by November, while LY's own H2 built to ₹15–25 Cr — December onward the YoY optics turn hard unless recruitment-led volume returns.</p>
+    </div>
+    <div class="panel table-panel reveal">
+      <div class="panel-head"><h2>Agency EPI — company × month <span class="unit">₹ Cr</span></h2></div>
+      <div class="scroll-x matrix-wrap" id="agMatrix"></div>
+    </div>
+  </section>
+
   <!-- INDUSTRY REPORT -->
   <section class="view" id="view-industry-report" data-view="industry-report">
     <div class="sheet-head reveal">
@@ -234,7 +253,7 @@
   <div>Sources: industry new business disclosures (Life Insurance Council / IRDAI); Nimeya BusinessTrack Nov 2026 (reference digest) · Built for management review.</div>
 </footer>
 
-<script src="js/data.js?v=16a"></script>
-<script src="js/app.js?v=16a"></script>
+<script src="js/data.js?v=16b"></script>
+<script src="js/app.js?v=16b"></script>
 </body>
 </html>
