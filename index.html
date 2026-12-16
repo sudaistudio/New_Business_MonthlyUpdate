@@ -44,7 +44,10 @@
     <a href="#overview" class="tab" data-view="overview" role="tab">Overview</a>
     <a href="#ftm" class="tab" data-view="ftm" role="tab">FTM Nov '26</a>
     <a href="#ytd" class="tab" data-view="ytd" role="tab">YTD Nov '26</a>
+    <a href="#mom" class="tab" data-view="mom" role="tab">MoM Matrix</a>
     <a href="#peers" class="tab" data-view="peers" role="tab">Peer Watch</a>
+    <a href="#nop" class="tab" data-view="nop" role="tab">NOP</a>
+    <a href="#ats" class="tab" data-view="ats" role="tab">ATS</a>
     <a href="#industry-report" class="tab" data-view="industry-report" role="tab">Industry Report</a>
     <span class="tab-ink" id="tabInk" aria-hidden="true"></span>
   </nav>
@@ -129,6 +132,66 @@
       </div>
     </div>
     <div class="fact-band" id="peerFacts"></div>
+  </section>
+
+  <!-- MOM MATRIX -->
+  <section class="view" id="view-mom" data-view="mom">
+    <div class="sheet-head reveal">
+      <h2>Month-on-Month Matrix · Retail &amp; Group</h2>
+      <p>Every insurer, every month — FY 26 full year and FY 27 to date, all in ₹ Cr. FY 27 cells are tinted by month-on-month direction: <span class="pos">green up</span>, <span class="neg">red down</span>.</p>
+    </div>
+    <div class="mtoggle reveal" id="momToggle">
+      <button class="mbtn active" data-metric="retail">Retail EPI</button>
+      <button class="mbtn" data-metric="group">Group Premium</button>
+    </div>
+    <div class="panel reveal">
+      <div class="panel-head"><h2 id="momStripTitle">SUD Life trajectory — Retail EPI <span class="unit">₹ Cr · MoM %</span></h2></div>
+      <div class="chart" id="momStrip"></div>
+    </div>
+    <div class="panel table-panel reveal">
+      <div class="panel-head"><h2 id="momTableTitle">Month-on-month matrix — Retail EPI <span class="unit">₹ Cr</span></h2></div>
+      <div class="scroll-x matrix-wrap" id="momMatrix"></div>
+    </div>
+  </section>
+
+  <!-- NOP -->
+  <section class="view" id="view-nop" data-view="nop">
+    <div class="sheet-head reveal">
+      <h2>NOP · Number of Policies (retail)</h2>
+      <p>SUD's growth is <b class="pos">volume-led</b>: policy count up 18% against +5% for private players and −1% for the industry.</p>
+    </div>
+    <div class="fact-band" id="nopFacts"></div>
+    <div class="duo">
+      <div class="panel reveal">
+        <div class="panel-head"><h2>SUD monthly policy count — FY 27 <span class="unit">no. of policies</span></h2></div>
+        <div class="chart" id="nopChart"></div>
+        <p class="panel-foot">Individual policies (single + non-single). September (22,840) and November (21,910) are the two best months of FY 27 — the festive engine shows up in count, not just premium.</p>
+      </div>
+      <div class="panel table-panel reveal">
+        <div class="panel-head"><h2>Retail policy count — league <span class="unit">8M FY27</span></h2></div>
+        <div class="scroll-x" id="nopTable"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATS -->
+  <section class="view" id="view-ats" data-view="ats">
+    <div class="sheet-head reveal">
+      <h2>ATS · Average Ticket Size (retail)</h2>
+      <p>ATS = Individual New Business Premium ÷ retail policy count. SUD grew <b class="pos">ticket (+8%) and volume (+18%) together</b> — most peers traded one for the other.</p>
+    </div>
+    <div class="fact-band" id="atsFacts"></div>
+    <div class="duo">
+      <div class="panel reveal">
+        <div class="panel-head"><h2>SUD monthly ATS — FY 27 <span class="unit">₹ lakh / policy</span></h2></div>
+        <div class="chart" id="atsChart"></div>
+        <p class="panel-foot">The ₹1.19 L peaks in September and November say the festive surge was richer business, not only more of it. Axis zoomed to ₹0.8–1.3 L; every point labelled.</p>
+      </div>
+      <div class="panel table-panel reveal">
+        <div class="panel-head"><h2>ATS league — private insurers <span class="unit">₹ lakh, 8M FY27 vs 8M FY26</span></h2></div>
+        <div class="scroll-x" id="atsTable"></div>
+      </div>
+    </div>
   </section>
 
   <!-- INDUSTRY REPORT -->

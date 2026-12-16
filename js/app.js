@@ -196,6 +196,138 @@
 
   $("#takeaways").innerHTML = DATA.industry.takeaways.map(t => "<li>" + t + "</li>").join("");
 
+  /* ---------- MoM matrix sheet ---------- */
+  const E = DATA.ext;
+  function momStrip(metric) {
+    const sud = E.mom[metric].rows.find(r => r.sud);
+    const vals = sud.fy27, prevDec = sud.fy26[sud.fy26.length - 1];
+    const W = 920, H = 230, padL = 46, padB = 26, padT = 34;
+    const max = Math.max(...vals) * 1.25;
+    const iw = (W - padL - 12) / vals.length;
+    const y = v => padT + (H - padT - padB) * (1 - v / max);
+    const hgt = v => (H - padT - padB) * (v / max);
+    let s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img">';
+    s += '<line class="axis-line" x1="' + padL + '" y1="' + y(0) + '" x2="' + (W - 6) + '" y2="' + y(0) + '"/>';
+    vals.forEach((v, i) => {
+      const x0 = padL + i * iw + iw * 0.2, bw = iw * 0.6;
+      const prev = i === 0 ? prevDec : vals[i - 1];
+      const mom = prev ? Math.round((v / prev - 1) * 100) : 0;
+      s += '<rect class="chart-bar" style="transition-delay:' + i * 60 + 'ms" fill="var(--gold-bright)" x="' + x0 + '" y="' + y(v) + '" width="' + bw + '" height="' + hgt(v) + '" rx="3"></rect>' +
+           '<text class="gap-val" x="' + (x0 + bw / 2) + '" y="' + (y(v) - 18) + '" text-anchor="middle" style="font-weight:700;fill:var(--ink)">' + fmt(v) + "</text>" +
+           '<text class="gap-val" x="' + (x0 + bw / 2) + '" y="' + (y(v) - 6) + '" text-anchor="middle" style="fill:' + (mom >= 0 ? "var(--pos)" : "var(--neg)") + '">' + (mom >= 0 ? "+" : "−") + Math.abs(mom) + "% MoM</text>" +
+           '<text class="tick-lab" x="' + (x0 + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + E.mom.fy27Labels[i] + "</text>";
+    });
+    $("#momStrip").innerHTML = s + "</svg>";
+  }
+  function momMatrix(metric) {
+    const d = E.mom[metric];
+    let h = '<table class="matrix"><thead><tr><th class="sticky">Insurer</th><th class="sticky c2">Category</th>' +
+      '<th colspan="12" class="era e26">FY 26</th><th colspan="8" class="era e27">FY 27</th></tr><tr><th class="sticky"></th><th class="sticky c2"></th>' +
+      E.mom.fy26Labels.map(l => '<th class="f26h">' + l + "</th>").join("") +
+      E.mom.fy27Labels.map(l => "<th>" + l + "</th>").join("") + "</tr></thead><tbody>";
+    const cell27 = (v, prev) => {
+      let st = "";
+      if (prev > 0 && v !== prev) {
+        const p = Math.min(Math.abs(v / prev - 1), 0.8);
+        st = ' style="background:rgba(' + (v > prev ? "14,122,77" : "187,58,46") + "," + (0.06 + p * 0.3).toFixed(2) + ')"';
+      }
+      return "<td" + st + ">" + fmt(v) + "</td>";
+    };
+    d.rows.forEach(r => {
+      h += "<tr" + (r.sud ? ' class="sudrow"' : "") + '><td class="sticky nm">' + r.name + '</td><td class="sticky c2 cat">' + r.cat + "</td>" +
+        r.fy26.map(v => '<td class="f26">' + fmt(v) + "</td>").join("") +
+        r.fy27.map((v, i) => cell27(v, i === 0 ? r.fy26[11] : r.fy27[i - 1])).join("") + "</tr>";
+    });
+    d.totals.forEach(t => {
+      h += '<tr class="sumrow"><td class="sticky nm">' + t.name + '</td><td class="sticky c2"></td>' +
+        t.fy26.map(v => '<td class="f26">' + fmt(v) + "</td>").join("") +
+        t.fy27.map(v => "<td>" + fmt(v) + "</td>").join("") + "</tr>";
+    });
+    $("#momMatrix").innerHTML = h + "</tbody></table>";
+  }
+  function setMetric(metric) {
+    document.querySelectorAll("#momToggle .mbtn").forEach(b => b.classList.toggle("active", b.dataset.metric === metric));
+    const label = metric === "retail" ? "Retail EPI" : "Group Premium";
+    $("#momStripTitle").innerHTML = "SUD Life trajectory — " + label + ' <span class="unit">₹ Cr · MoM %</span>';
+    $("#momTableTitle").innerHTML = "Month-on-month matrix — " + label + ' <span class="unit">₹ Cr</span>';
+    momStrip(metric); momMatrix(metric);
+    const v = $("#view-mom"); if (v.classList.contains("active")) { arm(v); }
+  }
+  document.querySelectorAll("#momToggle .mbtn").forEach(b => b.addEventListener("click", () => setMetric(b.dataset.metric)));
+  setMetric("retail");
+
+  /* ---------- NOP sheet ---------- */
+  facts("#nopFacts", E.nop.facts);
+  (function nopChart() {
+    const vals = E.nop.sudMonthly, W = 640, H = 280, padL = 52, padB = 26, padT = 26;
+    const max = 26000, iw = (W - padL - 12) / vals.length;
+    const y = v => padT + (H - padT - padB) * (1 - v / max);
+    const hgt = v => (H - padT - padB) * (v / max);
+    let s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img">';
+    [0, 10000, 20000].forEach(g => {
+      s += '<line class="' + (g ? "grid-line" : "axis-line") + '" x1="' + padL + '" y1="' + y(g) + '" x2="' + (W - 6) + '" y2="' + y(g) + '"/>' +
+           '<text class="tick-lab" x="' + (padL - 6) + '" y="' + (y(g) + 3) + '" text-anchor="end">' + (g / 1000) + "k</text>";
+    });
+    vals.forEach((v, i) => {
+      const x0 = padL + i * iw + iw * 0.2, bw = iw * 0.6;
+      s += '<rect class="chart-bar" style="transition-delay:' + i * 60 + 'ms" fill="var(--sudblue)" x="' + x0 + '" y="' + y(v) + '" width="' + bw + '" height="' + hgt(v) + '" rx="3"></rect>' +
+           '<text class="gap-val" x="' + (x0 + bw / 2) + '" y="' + (y(v) - 6) + '" text-anchor="middle">' + fmt(v) + "</text>" +
+           '<text class="tick-lab" x="' + (x0 + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + E.nop.labels[i] + "</text>";
+    });
+    $("#nopChart").innerHTML = s + "</svg>";
+  })();
+  (function nopTable() {
+    const t = E.nop.league;
+    let h = "<table style='min-width:0'><thead><tr>" + t.cols.map((c, i) => "<th" + (i === 0 ? ' style="text-align:left"' : "") + ">" + c + "</th>").join("") + "</tr></thead><tbody>";
+    const row = (r, cls) => {
+      const sud = r[4] === true;
+      return "<tr" + (sud ? ' class="sudrow"' : cls ? ' class="' + cls + '"' : "") + '><td style="text-align:left;font-family:var(--sans);font-weight:500">' + r[0] + "</td><td>" + r[1] + '</td><td><span class="' + (String(r[2]).startsWith("-") ? "r" : +r[2] === 0 ? "m" : "g") + '">' + (String(r[2]).startsWith("-") ? "−" + String(r[2]).slice(1) : "+" + r[2]) + "%</span></td><td>" + r[3] + "</td></tr>";
+    };
+    t.rows.forEach(r => h += row(r));
+    t.totals.forEach(r => h += row(r, "sumrow"));
+    $("#nopTable").innerHTML = h + "</tbody></table>";
+  })();
+
+  /* ---------- ATS sheet ---------- */
+  facts("#atsFacts", E.ats.facts);
+  (function atsChart() {
+    const vals = E.ats.sudMonthly, W = 640, H = 280, padL = 50, padB = 26, padT = 24, padR = 16;
+    const lo = 0.8, hi = 1.3, n = vals.length;
+    const x = i => padL + (W - padL - padR) * (i / (n - 1));
+    const y = v => padT + (H - padT - padB) * (1 - (v - lo) / (hi - lo));
+    let s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img">';
+    [0.8, 1.0, 1.2].forEach(g => {
+      s += '<line class="' + (g === 0.8 ? "axis-line" : "grid-line") + '" x1="' + padL + '" y1="' + y(g) + '" x2="' + (W - padR) + '" y2="' + y(g) + '"/>' +
+           '<text class="tick-lab" x="' + (padL - 6) + '" y="' + (y(g) + 3) + '" text-anchor="end">' + g.toFixed(1) + "</text>";
+    });
+    const pts = vals.map((v, i) => x(i).toFixed(1) + "," + y(v).toFixed(1)).join(" ");
+    s += '<polyline class="race-line sud" points="' + pts + '" style="stroke:var(--gold-bright)"/>';
+    vals.forEach((v, i) => {
+      s += '<circle cx="' + x(i) + '" cy="' + y(v) + '" r="4" fill="var(--gold-bright)" stroke="var(--card)" stroke-width="1.5"/>' +
+           '<text class="gap-val" x="' + x(i) + '" y="' + (y(v) - 10) + '" text-anchor="middle" style="font-weight:700;fill:var(--ink)">' + v.toFixed(2) + "</text>" +
+           '<text class="tick-lab" x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + E.ats.labels[i] + "</text>";
+    });
+    $("#atsChart").innerHTML = s + "</svg>";
+    $("#atsChart").querySelectorAll(".race-line").forEach(pl => {
+      const len = pl.getTotalLength();
+      pl.style.setProperty("--len", len);
+      pl.style.strokeDasharray = len;
+      pl.style.strokeDashoffset = reduced ? 0 : len;
+    });
+  })();
+  (function atsTable() {
+    const t = E.ats.league;
+    let h = "<table style='min-width:0'><thead><tr>" + t.cols.map((c, i) => "<th" + (i === 0 ? ' style="text-align:left"' : "") + ">" + c + "</th>").join("") + "</tr></thead><tbody>";
+    const row = (r, cls) => {
+      const sud = r[4] === true;
+      const yoy = +r[3];
+      return "<tr" + (sud ? ' class="sudrow"' : cls ? ' class="' + cls + '"' : "") + '><td style="text-align:left;font-family:var(--sans);font-weight:500">' + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + '</td><td><span class="' + (yoy > 0 ? "g" : yoy < 0 ? "r" : "m") + '">' + (yoy > 0 ? "+" : yoy < 0 ? "−" : "") + Math.abs(yoy) + "%</span></td></tr>";
+    };
+    t.rows.forEach(r => h += row(r));
+    t.totals.forEach(r => h += row(r, "sumrow"));
+    $("#atsTable").innerHTML = h + "</tbody></table>";
+  })();
+
   /* ---------- count-up ---------- */
   function countUp(el) {
     const target = +el.dataset.v, dur = 1100, t0 = performance.now();
@@ -237,7 +369,7 @@
   }
 
   /* ---------- hash router ---------- */
-  const views = ["overview", "ftm", "ytd", "peers", "industry-report"];
+  const views = ["overview", "ftm", "ytd", "mom", "peers", "nop", "ats", "industry-report"];
   function show(name) {
     if (!views.includes(name)) name = "overview";
     document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.dataset.view === name));
