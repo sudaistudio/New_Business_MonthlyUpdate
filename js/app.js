@@ -208,22 +208,35 @@
   const E = DATA.ext;
   function momStrip(metric) {
     const sud = E.mom[metric].rows.find(r => r.sud);
-    const vals = sud.fy27, prevDec = sud.fy26[sud.fy26.length - 1];
-    const W = 920, H = 230, padL = 46, padB = 26, padT = 34;
-    const max = Math.max(...vals) * 1.25;
+    const vals = sud.fy27, ly = sud.fy26, prevDec = ly[ly.length - 1];
+    const W = 920, H = 262, padL = 46, padB = 26, padT = 48;
+    const max = Math.max(...vals, ...ly.slice(0, vals.length)) * 1.12;
     const iw = (W - padL - 12) / vals.length;
     const y = v => padT + (H - padT - padB) * (1 - v / max);
     const hgt = v => (H - padT - padB) * (v / max);
     let s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img">';
     s += '<line class="axis-line" x1="' + padL + '" y1="' + y(0) + '" x2="' + (W - 6) + '" y2="' + y(0) + '"/>';
+    // legend
+    s += '<rect x="' + (W - 190) + '" y="8" width="13" height="8" rx="2" fill="var(--sudblue)" opacity=".4"/><text class="tick-lab" x="' + (W - 172) + '" y="15">LY (FY 26)</text>' +
+         '<rect x="' + (W - 96) + '" y="8" width="13" height="8" rx="2" fill="var(--gold-bright)"/><text class="tick-lab" x="' + (W - 78) + '" y="15">FY 27</text>';
     vals.forEach((v, i) => {
-      const x0 = padL + i * iw + iw * 0.2, bw = iw * 0.6;
+      const x0 = padL + i * iw;
+      const lyV = ly[i];
+      const bwL = iw * 0.26, bwG = iw * 0.34;
+      const xL = x0 + iw * 0.12, xG = x0 + iw * 0.46;
       const prev = i === 0 ? prevDec : vals[i - 1];
       const mom = prev ? Math.round((v / prev - 1) * 100) : 0;
-      s += '<rect class="chart-bar" style="transition-delay:' + i * 60 + 'ms" fill="var(--gold-bright)" x="' + x0 + '" y="' + y(v) + '" width="' + bw + '" height="' + hgt(v) + '" rx="3"></rect>' +
-           '<text class="gap-val" x="' + (x0 + bw / 2) + '" y="' + (y(v) - 18) + '" text-anchor="middle" style="font-weight:700;fill:var(--ink)">' + fmt(v) + "</text>" +
-           '<text class="gap-val" x="' + (x0 + bw / 2) + '" y="' + (y(v) - 6) + '" text-anchor="middle" style="fill:' + (mom >= 0 ? "var(--pos)" : "var(--neg)") + '">' + (mom >= 0 ? "+" : "−") + Math.abs(mom) + "% MoM</text>" +
-           '<text class="tick-lab" x="' + (x0 + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + E.mom.fy27Labels[i] + "</text>";
+      const yoy = lyV ? Math.round((v / lyV - 1) * 100) : 0;
+      // LY ghost bar + muted value
+      s += '<rect class="chart-bar" style="transition-delay:' + i * 50 + 'ms" fill="var(--sudblue)" opacity="0.4" x="' + xL + '" y="' + y(lyV) + '" width="' + bwL + '" height="' + hgt(lyV) + '" rx="3"><title>LY ' + E.mom.fy27Labels[i] + ": ₹" + fmt(lyV) + " Cr</title></rect>" +
+           '<text class="gap-val" x="' + (xL + bwL / 2) + '" y="' + (y(lyV) - 5) + '" text-anchor="middle" style="fill:var(--ink-mut)">' + fmt(lyV) + "</text>";
+      // FY27 bar + value / YoY / MoM stack
+      const cx = xG + bwG / 2;
+      s += '<rect class="chart-bar" style="transition-delay:' + (i * 50 + 110) + 'ms" fill="var(--gold-bright)" x="' + xG + '" y="' + y(v) + '" width="' + bwG + '" height="' + hgt(v) + '" rx="3"><title>FY27 ' + E.mom.fy27Labels[i] + ": ₹" + fmt(v) + " Cr</title></rect>" +
+           '<text class="gap-val" x="' + cx + '" y="' + (y(v) - 29) + '" text-anchor="middle" style="font-weight:700;fill:var(--ink)">' + fmt(v) + "</text>" +
+           '<text class="gap-val" x="' + cx + '" y="' + (y(v) - 18) + '" text-anchor="middle" style="fill:' + (yoy >= 0 ? "var(--pos)" : "var(--neg)") + '">' + (yoy >= 0 ? "+" : "−") + Math.abs(yoy) + "% YoY</text>" +
+           '<text class="gap-val" x="' + cx + '" y="' + (y(v) - 7) + '" text-anchor="middle" style="fill:' + (mom >= 0 ? "var(--pos)" : "var(--neg)") + ';opacity:.75">' + (mom >= 0 ? "+" : "−") + Math.abs(mom) + "% MoM</text>" +
+           '<text class="tick-lab" x="' + (x0 + iw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + E.mom.fy27Labels[i] + "</text>";
     });
     $("#momStrip").innerHTML = s + "</svg>";
   }
@@ -256,7 +269,7 @@
   function setMetric(metric) {
     document.querySelectorAll("#momToggle .mbtn").forEach(b => b.classList.toggle("active", b.dataset.metric === metric));
     const label = metric === "retail" ? "Retail EPI" : "Group Premium";
-    $("#momStripTitle").innerHTML = "SUD Life trajectory — " + label + ' <span class="unit">₹ Cr · MoM %</span>';
+    $("#momStripTitle").innerHTML = "SUD Life trajectory — " + label + ' <span class="unit">₹ Cr · vs LY · YoY % · MoM %</span>';
     $("#momTableTitle").innerHTML = "Month-on-month matrix — " + label + ' <span class="unit">₹ Cr</span>';
     momStrip(metric); momMatrix(metric);
     const v = $("#view-mom"); if (v.classList.contains("active")) { arm(v); }
